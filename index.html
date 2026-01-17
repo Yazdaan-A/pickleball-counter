@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🏓 Pickleball Counter</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ball"></div>
+  <p>Loading Pickleball...</p>
+</div>
+
+<!-- BACKGROUND -->
+<div class="bg-animation">
+  <span></span><span></span><span></span>
+</div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+
+<header class="app-header">
+  <h1>🏓 Pickleball Counter</h1>
+</header>
+
+<div class="status">
+  <span>Serving: <b id="servingTeam">Team A</b></span>
+  <span>Server: <b id="serverNumber">1</b></span>
+</div>
+
+<div class="scores">
+  <div class="team" id="teamA">
+    <h2>Team A</h2>
+    <div class="score" id="scoreA">0</div>
+    <div class="team-buttons">
+      <button onclick="scorePoint('A')">+ Point</button>
+      <button onclick="loseRally('A')">Lose Rally</button>
+    </div>
+  </div>
+
+  <div class="team" id="teamB">
+    <h2>Team B</h2>
+    <div class="score" id="scoreB">0</div>
+    <div class="team-buttons">
+      <button onclick="scorePoint('B')">+ Point</button>
+      <button onclick="loseRally('B')">Lose Rally</button>
+    </div>
+  </div>
+</div>
+
+<div class="controls">
+  <button class="undo" onclick="undo()">Undo</button>
+  <button class="reset" onclick="resetMatch()">Reset Match</button>
+  <button class="rules" onclick="openRules()">📘 Rule Book</button>
+  <button class="rules" onclick="openCourtGuide()">🎯 Point Area</button>
+</div>
+
+</div>
+
+<!-- 📘 RULE BOOK -->
+<div id="rulesModal">
+  <div class="rules-3d">
+    <button class="close" onclick="closeRules()">✕</button>
+    <h2>📘 Pickleball – Complete Rule Guide</h2>
+
+    <div class="lang-switch">
+      <button id="btn-en" class="active" onclick="setLang('en')">English</button>
+      <button id="btn-hi" onclick="setLang('hi')">Hinglish</button>
+    </div>
+
+    <div id="rulesWrapper"></div>
+  </div>
+</div>
+
+<!-- 🎯 POINT AREA GUIDE -->
+<div id="courtModal">
+  <div class="rules-3d">
+    <button class="close" onclick="closeCourtGuide()">✕</button>
+    <h2>🎯 Point Area Guide</h2>
+
+    <div class="court-wrapper">
+      <img src="court.png" class="court-img" alt="Pickleball Court">
+
+      <!-- ACCURATE MARKERS -->
+      <div class="marker green point-left">Point Area</div>
+      <div class="marker green point-right">Point Area</div>
+
+      <div class="marker yellow kitchen">Kitchen</div>
+
+      <div class="marker red out-left">Out</div>
+      <div class="marker red out-right">Out</div>
+    </div>
+
+    <div class="legend">
+      <p>🟢 <b>Green:</b> Serving team ko point milta hai</p>
+      <p>🟡 <b>Yellow:</b> Kitchen – volley allowed nahi</p>
+      <p>🔴 <b>Red:</b> Out / Fault</p>
+      <p>ℹ️ <b>Note:</b> Sirf serving team hi point leti hai</p>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

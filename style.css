@@ -1,0 +1,186 @@
+:root{
+  --bg:#121212;
+  --card:#1f1f1f;
+  --accent:#7b6cff;
+  --danger:#ff4d4d;
+  --text:#fff;
+}
+
+body{
+  margin:0;
+  font-family:system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  padding:20px;
+  overflow-x:hidden;
+}
+
+/* LOADER */
+#loader{
+  position:fixed;
+  inset:0;
+  background:#000;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+.ball{
+  width:60px;height:60px;
+  border-radius:50%;
+  background:radial-gradient(circle,#fff,#ffeb3b);
+  animation:bounce 1s infinite;
+}
+@keyframes bounce{50%{transform:translateY(-80px)}}
+.hidden{display:none}
+
+/* BACKGROUND */
+.bg-animation{position:fixed;inset:0;z-index:-1}
+.bg-animation span{
+  position:absolute;
+  width:420px;height:420px;
+  border-radius:50%;
+  filter:blur(70px);
+}
+.bg-animation span:nth-child(1){background:#7b6cff55;top:-10%;left:-10%}
+.bg-animation span:nth-child(2){background:#ff6b6b55;bottom:-15%;right:-10%}
+.bg-animation span:nth-child(3){background:#ffa94d55;top:40%;left:60%}
+
+/* HEADER */
+.app-header{text-align:center}
+
+/* STATUS */
+.status{
+  max-width:520px;
+  margin:10px auto;
+  display:flex;
+  justify-content:space-between;
+  padding:12px 18px;
+  background:var(--card);
+  border-radius:14px;
+}
+
+/* SCORES */
+.scores{
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  flex-wrap:wrap;
+}
+.team{
+  width:260px;
+  padding:25px;
+  background:var(--card);
+  border-radius:20px;
+}
+.team.serving{outline:4px solid var(--accent);}
+.score{font-size:64px;margin:10px 0}
+.team-buttons{display:flex;gap:10px;justify-content:center}
+
+/* BUTTONS */
+button{
+  padding:10px 16px;
+  border-radius:10px;
+  border:none;
+  cursor:pointer;
+}
+.undo{background:#ffa94d;color:#fff}
+.reset{background:var(--danger);color:#fff}
+.rules{background:var(--accent);color:#fff}
+
+/* CONTROLS */
+.controls{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin:25px 0;
+}
+
+/* MODALS */
+#rulesModal,#courtModal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.75);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  z-index:9999;
+}
+
+.rules-3d{
+  background:#1e1e1e;
+  padding:30px;
+  border-radius:24px;
+  max-width:720px;
+  width:100%;
+  max-height:85vh;
+  overflow-y:auto;
+}
+
+.close{
+  float:right;
+  background:red;
+  color:#fff;
+  border-radius:50%;
+  width:32px;height:32px;
+}
+
+/* LANGUAGE SWITCH */
+.lang-switch{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin:15px 0;
+}
+.lang-switch button{
+  padding:6px 14px;
+  border-radius:20px;
+  background:#333;
+  color:#fff;
+}
+.lang-switch button.active{background:var(--accent)}
+
+/* RULE CARDS */
+.rule-card{
+  background:#2a2a2a;
+  margin:10px 0;
+  padding:14px;
+  border-radius:12px;
+}
+
+/* COURT GUIDE */
+.court-wrapper{
+  position:relative;
+  width:100%;
+  max-width:500px;
+  margin:0 auto;
+}
+.court-img{
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:12px;
+}
+
+/* MARKERS */
+.marker{
+  position:absolute;
+  padding:6px 10px;
+  font-size:12px;
+  border-radius:20px;
+  color:#fff;
+  transform:translate(-50%,-50%);
+  white-space:nowrap;
+}
+.marker.green{background:#2ecc71}
+.marker.yellow{background:#f1c40f;color:#000}
+.marker.red{background:#e74c3c}
+
+/* EXACT POSITIONS */
+.point-left{top:18%;left:32%}
+.point-right{top:18%;left:68%}
+.kitchen{top:50%;left:50%}
+.out-left{top:92%;left:30%}
+.out-right{top:92%;left:70%}
